@@ -40,6 +40,7 @@
 		var _s      = useState( null ),   result   = _s[0], setResult   = _s[1];
 		var _b      = useState( false ),  busy     = _b[0], setBusy     = _b[1];
 		var _r      = useState( null ),   report   = _r[0], setReport   = _r[1];
+		var _fe     = useState( '' ),     fixError = _fe[0], setFixError = _fe[1];
 		var _k      = useState( MATNBAN_EDITOR.keyword || '' ), keyword = _k[0], setKeyword = _k[1];
 		var timer   = useRef( null );
 		var lastSig = useRef( '' );
@@ -60,10 +61,12 @@
 		}
 		function runFix() {
 			if ( ! api ) { return; }
-			setBusy( true ); setReport( null );
+			setBusy( true ); setReport( null ); setFixError( '' );
 			api.fix().then( function ( d ) {
 				setReport( d );
 				setTimeout( function () { runAnalyze( true ); }, 300 );
+			} ).fail( function ( message ) {
+				setFixError( typeof message === 'string' ? message : MATNBAN_EDITOR.i18n.error );
 			} ).always( function () { setBusy( false ); } );
 		}
 		
@@ -85,6 +88,8 @@
 				el( Button, { variant: 'secondary', isSecondary: true, onClick: function () { runAnalyze( true ); }, disabled: busy }, '↻ تحلیل' ),
 				busy && el( Spinner, null )
 			),
+
+			fixError && el( 'p', { className: 'matnban-bad', role: 'alert' }, fixError ),
 
 			report && el( 'div', { className: 'matnban-fix-report' },
 				report.total === 0

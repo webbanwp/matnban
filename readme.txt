@@ -4,7 +4,7 @@ Tags: persian, farsi, typography, half-space, readability
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,10 @@ This repository version is free and fully functional on its own: manual fixing, 
 3. Writing rules with before/after examples (قاعده‌های نگارشی با نمونهٔ پیش و پس از اصلاح)
 
 == Changelog ==
+= 1.0.3 =
+* «تر/ترین» فقط برای فهرست محدود صفت‌ها می‌چسبد؛ «لباس تر»، «زمین تر» و «خشک و تر» دست‌نخورده می‌مانند.
+* اگر متن یا عنوان نوشته حین انتظار پاسخ اصلاحگر تغییر کند، پاسخ قبلی اعمال نمی‌شود و پیام «دوباره درخواست دهید» نمایش داده می‌شود.
+
 
 = 1.0.2 =
 * Fixed a URL-protection bug: with the "English digits to Persian" rule enabled, URLs in the text could be damaged or lost. Protected URLs are now stored with digit-free placeholder keys.

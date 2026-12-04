@@ -4,6 +4,20 @@
 	var isGutenberg = !! ( window.wp && wp.data && wp.data.select( 'core/editor' ) && wp.data.select( 'core/editor' ).getEditedPostAttribute );
 	var timer       = null;
 	var lastHash    = '';
+	var fixGeneration = 0;
+
+	/* ثبت وضعیت لحظهٔ ارسال؛ اگر تا رسیدن پاسخ متن/عنوان/نوشته عوض شود، اصلاح اعمال نمی‌شود */
+	function fixSnapshot() { return { content: getContent(), title: getTitle(), postId: currentPostId(), generation: ++fixGeneration }; }
+	function currentPostId() {
+		if ( isGutenberg ) { return parseInt( wp.data.select( 'core/editor' ).getCurrentPostId(), 10 ) || 0; }
+		return parseInt( $( '#post_ID' ).val(), 10 ) || 0;
+	}
+	function fixTargetIsCurrent( snapshot ) {
+		return snapshot.generation === fixGeneration && snapshot.postId === currentPostId() && snapshot.content === getContent() && snapshot.title === getTitle();
+	}
+	function staleFixMessage() {
+		return ( MATNBAN_EDITOR.i18n && MATNBAN_EDITOR.i18n.fixStale ) ? MATNBAN_EDITOR.i18n.fixStale : 'متن یا عنوان در زمان انتظار تغییر کرده است؛ اصلاح قبلی اعمال نشد. دوباره درخواست دهید.';
+	}
 
 	function getContent() {
 		if ( isGutenberg ) {
@@ -82,7 +96,7 @@
 	}
 
 	function fix() {
-		var content = getContent(), title = getTitle();
+		var snapshot = fixSnapshot(), content = snapshot.content, title = snapshot.title;
 		$( '.matnban-box .spinner' ).addClass( 'is-active' );
 		$( '#matnban-btn-fix' ).prop( 'disabled', true );
 		$.post( MATNBAN_EDITOR.ajax, {
@@ -91,6 +105,7 @@
 			var $rep = $( '#matnban-fix-report' ).show();
 			if ( ! res || ! res.success ) { $rep.html( '<span class="matnban-bad">' + MATNBAN_EDITOR.i18n.error + '</span>' ); return; }
 			var d = res.data;
+			if ( ! fixTargetIsCurrent( snapshot ) ) { $rep.empty().append( $( '<span class="matnban-bad">' ).text( staleFixMessage() ) ); return; }
 			if ( d.total === 0 ) {
 				$rep.html( '<span class="matnban-good">✓ ' + MATNBAN_EDITOR.i18n.nochange + '</span>' );
 			} else {
@@ -182,12 +197,13 @@
 			} ).then( function ( res ) { return ( res && res.success ) ? res.data : null; } );
 		},
 		fix: function () {
-			var content = getContent(), title = getTitle();
+			var snapshot = fixSnapshot(), content = snapshot.content, title = snapshot.title;
 			return $.post( MATNBAN_EDITOR.ajax, {
 				action: 'matnban_fix_text', nonce: MATNBAN_EDITOR.nonce, content: content, title: title
 			} ).then( function ( res ) {
 				if ( ! res || ! res.success ) { return $.Deferred().reject().promise(); }
 				var d = res.data;
+				if ( ! fixTargetIsCurrent( snapshot ) ) { return $.Deferred().reject( staleFixMessage() ).promise(); }
 				if ( d.total > 0 ) {
 					if ( d.content !== content ) { setContent( d.content ); }
 					if ( d.title !== title ) { setTitle( d.title ); }

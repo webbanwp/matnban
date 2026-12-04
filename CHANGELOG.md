@@ -2,6 +2,13 @@
 
 All notable changes to Matnban are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] — 2026-09-05
+
+### Fixed
+
+- **«تر/ترین» false positive:** the suffix rule joined any word to «تر/ترین», so «لباس تر» and «زمین تر» (where «تر» means *wet*) became «لباس‌تر» and «زمین‌تر». Joining is now limited to a curated allowlist of 45 Persian adjectives — «خوب تر» → «خوب‌تر», «بزرگ‌ترین» — while unknown or ambiguous words are left untouched for manual review.
+- **Stale correction response:** if the post content or title changed while a correction request was in flight (fast typing, autosave, another tab), the delayed response could overwrite the newer edit. The editor now snapshots content, title and post ID at send time and refuses to apply a response whose target has changed, showing a "please request again" message instead. Applies to both the classic editor meta box and the Gutenberg sidebar.
+
 ## [1.0.2] — 2026-10-26
 
 ### Fixed

@@ -209,8 +209,10 @@ class MATNBAN_Normalizer {
 		}
 
 		if ( $this->on( 'suffix_tar' ) ) {
-			/* واژهٔ قبلی دست‌کم دو حرف داشته باشد تا «خشک و تر» (تر = خیس) دست نخورد — اصلاح ۱.۰.۱ */
-			$text = preg_replace( '/(?<=[' . $AL . '][' . $AL . '])' . $SP . '(تر|ترین)' . $E . '/u', $Z . '$1', $text, -1, $n );
+			/* Conservative allowlist: standalone «تر» (wet) must not join arbitrary nouns.
+			 * Unknown/ambiguous adjectives remain unchanged for manual review. */
+			$adjectives = 'بزرگ|کوچک|بیش|کم|بلند|کوتاه|خوب|بد|زیبا|زشت|سریع|کند|آسان|سخت|ساده|پیچیده|مهم|مناسب|بهینه|دقیق|قوی|ضعیف|جدید|قدیمی|ارزان|گران|سنگین|سبک|روشن|تاریک|گرم|سرد|دور|نزدیک|عمیق|پهن|باریک|نازک|ضخیم|طولانی|مفید|موثر|مؤثر|امن|جذاب|بهتر|بدتر';
+			$text = preg_replace( '/' . $B . '(' . $adjectives . ')' . $SP . '(تر|ترین)' . $E . '/u', '$1' . $Z . '$2', $text, -1, $n );
 			$this->add_stat( 'suffix_tar', $n );
 		}
 

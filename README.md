@@ -3,7 +3,7 @@
 **متن‌بان** — دستیار نگارش و سئوی محتوای فارسی وردپرس
 
 [![WordPress Plugin](https://img.shields.io/badge/WordPress-Plugin-21759b?logo=wordpress)](https://wordpress.org/plugins/matnban/)
-[![Version](https://img.shields.io/badge/version-1.0.2-8ed557)](https://wordpress.org/plugins/matnban/)
+[![Version](https://img.shields.io/badge/version-1.0.3-8ed557)](https://wordpress.org/plugins/matnban/)
 [![License](https://img.shields.io/badge/license-GPL_v2-blue)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
 Matnban (متن‌بان, lit. "text-keeper") is a WordPress plugin built specifically for **Persian (Farsi)** content. International SEO tools like Yoast and Rank Math are designed for English; their readability analysis is blind to the writing errors that matter most in Persian — half-spaces (ZWNJ), Arabic look-alike characters, Arabic-Indic digits, and punctuation that breaks RTL rendering. Matnban fills exactly that gap and works **alongside** your SEO plugin, not instead of it.
@@ -28,11 +28,14 @@ Requires WordPress 5.8+ and PHP 8.1+. Persian-language admin UI.
 
 ## 💎 Matnban Pro
 
-The premium version (from the developer's site) adds bulk correction of your entire archive, an AI assistant (with your own API key), and the smart slug engine: **[webbanwp.ir/fileban/matnban](https://webbanwp.ir/fileban/matnban/)** — Persian support directly from the developer, lifetime 1.x updates, instant delivery.
+The premium version (from the developer's site) adds bulk correction of your entire archive, an AI assistant (with your own API key), and the smart slug engine: **[webbanwp.ir/matnban-pro](https://webbanwp.ir/matnban-pro/)** — Persian support directly from the developer, lifetime 1.x updates, instant delivery.
+
+👉 **Not sure if it fits your workflow? [Try the live Pro demo](https://webbanwp.ir/matnban-pro/)** — no install, no account.
 
 ## 🔗 Links
 
 - **Plugin page (wp.org):** https://wordpress.org/plugins/matnban/
+- **Pro demo (full feature walkthrough):** https://webbanwp.ir/matnban-pro/
 - **Live demo (try the correction engine):** https://webbanwp.ir/matnban/
 - **Free online tool (no WordPress needed):** https://webbanwp.ir/wordfix/
 - **Website (وب‌بان):** https://webbanwp.ir/
@@ -72,7 +75,9 @@ GPL v2 or later. See [LICENSE](LICENSE). The Persian rules engine and dictionari
 
 ## 💎 نسخهٔ کامل
 
-اصلاح گروهی کل آرشیو، دستیار هوش مصنوعی (با کلید API خودتان) و موتور نامک هوشمند برای مطالب: **[webbanwp.ir/fileban/matnban](https://webbanwp.ir/fileban/matnban/)** — پشتیبانی فارسی مستقیم سازنده، به‌روزرسانی دائمی نسخه‌های ۱.x، تحویل آنی.
+اصلاح گروهی کل آرشیو، دستیار هوش مصنوعی (با کلید API خودتان) و موتور نامک هوشمند برای مطالب: **[webbanwp.ir/matnban-pro](https://webbanwp.ir/matnban-pro/)** — پشتیبانی فارسی مستقیم سازنده، به‌روزرسانی دائمی نسخه‌های ۱.x، تحویل آنی.
+
+👉 **مطمئن نیستید به کارتان می‌آید؟ [دموی زندهٔ متن‌بان پرو را ببینید](https://webbanwp.ir/matnban-pro/)** — بدون نصب، بدون حساب کاربری.
 
 ## 🔗 لینک‌ها
 
